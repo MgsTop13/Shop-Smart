@@ -139,6 +139,7 @@ const styles = StyleSheet.create({
     borderColor: "#555",
     borderRadius: 8,
     color: "#fff",
+    padding: 0,
     paddingHorizontal: 15,
     fontSize: 16,
   },

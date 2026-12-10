@@ -2,7 +2,7 @@
   "expo": {
     "name": "Shop Smart",
     "slug": "ShopSmart",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/iconLoja.png",
     "userInterfaceStyle": "light",

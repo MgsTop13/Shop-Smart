@@ -75,7 +75,7 @@ export default function AddItemComponent({ saveItem, onClose }) {
               ]}
               onPress={onClose}
             >
-              <Text style={styles.buttonText}>Sair</Text>
+              <Text style={styles.buttonCancelText}>Sair</Text>
             </Pressable>
 
             <Pressable
@@ -86,7 +86,7 @@ export default function AddItemComponent({ saveItem, onClose }) {
               ]}
               onPress={Save}
             >
-              <Text style={styles.buttonText}>Salvar</Text>
+              <Text style={styles.buttonConfirmText}>Salvar</Text>
             </Pressable>
           </View>
         </View>
@@ -103,17 +103,22 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   CardItem: {
-    backgroundColor: "#4d4c4cd3",
+    backgroundColor: "#3a3a3ad3",
     width: "90%",
-    maxWidth: 450,
-    minHeight: 350,
-    borderRadius: 12,
-    borderWidth: 1.6,
-    borderColor: "#141414",
-    paddingVertical: 20,
+    maxWidth: 400,
+    borderRadius: 16,
+    borderWidth: 2,
+    borderColor: "#ee8a2d",
+    paddingVertical: 30,
     paddingHorizontal: 20,
     alignItems: "center",
-    gap: 15,
+    gap: 20,
+    // sombra
+    elevation: 10,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.5,
+    shadowRadius: 30,
   },
   itemField: {
     width: "100%",
@@ -133,15 +138,19 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#1e1e1e",
     borderRadius: 8,
-    color: "#ffffff",
+    color: "#ffffffe1",
+    padding: 0,
     paddingHorizontal: 15,
     fontSize: 16,
   },
   totalPreview: {
-    fontSize: 18,
-    color: "#46e408",
+    fontSize: 19,
     fontWeight: "bold",
-    marginTop: 10,
+    color: "#46e408",
+    backgroundColor: "#222",
+    paddingVertical: 8,
+    paddingHorizontal: 20,
+    borderRadius: 20,
   },
   
   // Estilo do container dos botões
@@ -165,16 +174,24 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   buttonCancel: {
-    backgroundColor: "#ee2d2d", // Fundo cinza escuro para o Sair
+    backgroundColor: "#444",
   },
-  buttonAdd: {
-    backgroundColor: "#ee8a2d", // Fundo laranja para o Salvar
-  },
-  buttonText: {
-    color: "#ffffff",
+  buttonCancelText: {
+    color: "#fff",
     fontSize: 16,
     fontWeight: "bold",
   },
+
+  buttonAdd: {
+    backgroundColor: "#46e408",
+  },
+
+  buttonConfirmText: {
+    color: "#111",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+
   pressed: {
     opacity: 0.85,
     transform: [{ scale: 0.97 }],

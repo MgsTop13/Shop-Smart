@@ -8,6 +8,7 @@ import {
   Alert,
   useWindowDimensions,
 } from "react-native";
+import { StatusBar } from "expo-status-bar"
 
 import AddItemComponent from "./components/modals/addItem.jsx";
 import EditItemComponent from "./components/modals/edit.jsx";
@@ -90,7 +91,7 @@ export default function Home() {
       total += itens[i].price * itens[i].qtd;
     }
 
-    setValue(convertNumToBrl(total));
+    setValue(total);
 
     if (Number(limit) > 0 && total > Number(limit)) {
       Alert.alert(
@@ -131,6 +132,7 @@ export default function Home() {
 
   return (
     <View style={styles.shop}>
+      <StatusBar style="light" />
       {open && (
         <AddItemComponent
           saveItem={LoadItem}
@@ -165,7 +167,12 @@ export default function Home() {
       <View style={styles.value}>
         <View style={styles.valueRow}>
           <Text style={styles.valueText}>O valor total é</Text>
-          <Text style={styles.valueMoney}>{value}</Text>
+          <Text style={[
+            styles.valueMoney,
+            { color: value > limit ? "#ee2d2d" : "#46e408" }
+          ]}>
+            {convertNumToBrl(value)}
+          </Text>
         </View>
         <View style={styles.valueRow}>
           <Text style={styles.valueText}>Limite atual:</Text>
@@ -198,12 +205,16 @@ export default function Home() {
                 <Text style={styles.productName} numberOfLines={1} ellipsizeMode="tail">
                   {item.name}
                 </Text>
+              </View>
+              <View style={styles.productInfo}>
                 <Text style={styles.productPrice}>
                   {convertNumToBrl(item.price)}
                 </Text>
-              </View>
 
-              <Text style={styles.productQtd}>Qtd: {item.qtd}</Text>
+                <Text style={styles.productQtd}>
+                  Quantidade: {item.qtd}
+                </Text>
+              </View>
 
               <View style={styles.divider} />
 
@@ -268,7 +279,7 @@ const styles = StyleSheet.create({
   // ---- Botão valor total ----
   value: {
     position: "absolute",
-    top: 20,
+    top: "5%",
     alignSelf: "center",
     backgroundColor: "rgba(27,27,27,0.85)",
     borderWidth: 1,
@@ -305,6 +316,7 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     justifyContent: "space-between",
     paddingHorizontal: 20,
+    marginTop: "8%"
     //gap: 15,
   },
   product: {
@@ -355,7 +367,8 @@ const styles = StyleSheet.create({
     marginRight: 8, // Dá um espacinho entre o nome e o preço
     // REMOVA o maxWidth: 90 daqui
   },
-  productPrice: {
+  productInfo: {
+    display: "flex",
     fontSize: 14,
     color: "#46e408",
     backgroundColor: "rgba(0,0,0,0.2)",
@@ -363,6 +376,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     borderRadius: 6,
     flexShrink: 0, // Impede que o preço seja esmagado
+  },
+  productPrice: {
+    fontSize: 14,
+    color: "#46e408",
+    paddingVertical: 2,
+    paddingHorizontal: 6,
+    borderRadius: 6,
+    flexShrink: 0, // Impede que o preço seja esmagado
+    width: "100%"
   },
   productQtd: {
     fontSize: 13,
@@ -380,7 +402,7 @@ const styles = StyleSheet.create({
   },
   subTotal: {
     fontSize: 17,
-    color: "#338812",
+    color: "#3e3e3e",
     fontWeight: "bold",
     textAlign: "center",
   },
@@ -402,7 +424,7 @@ const styles = StyleSheet.create({
   // ---- Botões inferiores ----
   buttons: {
     position: "absolute",
-    bottom: 20,
+    bottom: "6%",
     alignSelf: "center",
     width: "90%", // Em vez de 100%, use 90% para não colar nas bordas
     maxWidth: 500,
